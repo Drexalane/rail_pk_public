@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚄 Rail PK — Votre position sur les rails, en direct</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚄%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Application Android gratuite pour afficher le point kilométrique (PK) en direct sur le réseau ferroviaire français. 100 % hors ligne, zéro collecte.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="🚄 Rail PK — Votre position sur les rails, en direct">
+  <meta property="og:description" content="Application Android gratuite pour afficher le point kilométrique (PK) en direct sur le réseau ferroviaire français. 100 % hors ligne, zéro collecte.">
+  <meta property="og:url" content="https://drexalane.github.io/rail_pk_public/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #e0e0e0; line-height: 1.6; }
+    header { background: #16213e; padding: 3rem 1rem; text-align: center; border-bottom: 3px solid #e94560; }
+    h1 { font-size: 2.5rem; color: #e94560; margin-bottom: 0.5rem; }
+    header p { font-size: 1.2rem; color: #a0a0b0; max-width: 600px; margin: 0 auto; }
+    .version { display: inline-block; margin-top: 0.75rem; font-size: 0.85rem; color: #a0a0b0; background: #0f3460; padding: 0.15rem 0.6rem; border-radius: 4px; }
+    main { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    .card { background: #16213e; border-radius: 8px; padding: 2rem; margin-bottom: 1.5rem; }
+    .card h2 { color: #e94560; margin-bottom: 1rem; }
+    .download-btn { display: inline-block; background: #e94560; color: #fff; padding: 1rem 2rem; border-radius: 6px; text-decoration: none; font-size: 1.2rem; font-weight: bold; margin: 1rem 0; transition: background 0.2s; }
+    .download-btn:hover { background: #c73a52; }
+    ul, ol { padding-left: 1.5rem; }
+    li { margin-bottom: 0.5rem; }
+    .card p + p, .card ul + p, .card ol + p { margin-top: 0.75rem; }
+    .card ul, .card ol { margin-top: 1rem; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .feature { background: #0f3460; padding: 1.5rem 1.25rem; border-radius: 8px; text-align: center; }
+    .feature .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .feature strong { display: block; color: #fff; margin-bottom: 0.35rem; }
+    footer { text-align: center; padding: 2rem; color: #a0a0b0; font-size: 0.9rem; }
+    a { color: #e94560; }
+    .display-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; background: #0f3460; padding: 1rem 1.5rem; border-radius: 6px; }
+    .display-item .emoji { font-size: 1.8rem; min-width: 2.5rem; text-align: center; }
+    .display-item .desc { font-size: 0.85rem; color: #a0a0b0; }
+    .display-item strong { font-size: 1.1rem; color: #fff; display: block; margin-bottom: 0.2rem; }
+    .compat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .compat-yes, .compat-no { padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.9rem; }
+    .compat-yes { background: #0f3460; }
+    .compat-no { background: #2a1a2e; color: #b8a0b0; font-style: italic; }
+    .warning-box { background: #2a1a2e; border-left: 4px solid #e94560; border-radius: 0 8px 8px 0; padding: 1rem 1.5rem; font-size: 0.9rem; color: #a0a0b0; }
+    @media (max-width: 720px) { .features { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .features, .compat-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚄 Rail PK</h1>
+    <p>Votre position kilométrique sur le réseau ferroviaire français, en direct par-dessus vos applications</p>
+    <span class="version">version 2.2.2 · Android</span><br>
+    <a class="download-btn" href="https://github.com/Drexalane/rail_pk_public/releases/latest/download/app-release.apk">📥 Télécharger</a>
+  </header>
+
+  <main>
+    <div class="features">
+    <div class="feature">
+  <div class="icon">📍</div>
+  <strong>PK &amp; code ligne en direct</strong>
+  <p style="font-size:0.9rem;color:#a0a0b0">En superposition par-dessus votre document de conduite ou toute autre app</p>
+</div>
+    <div class="feature">
+  <div class="icon">🚨</div>
+  <strong>Alerte de survitesse</strong>
+  <p style="font-size:0.9rem;color:#a0a0b0">Signal sonore dès le franchissement du seuil sur l'axe Paris-Lyon-Marseille</p>
+</div>
+    <div class="feature">
+  <div class="icon">⏱️</div>
+  <strong>Suivi de parcours</strong>
+  <p style="font-size:0.9rem;color:#a0a0b0">Vitesse moyenne de marche et distance parcourue en temps réel</p>
+</div>
+    <div class="feature">
+  <div class="icon">📡</div>
+  <strong>100 % hors ligne</strong>
+  <p style="font-size:0.9rem;color:#a0a0b0">Couverture du réseau ferré national par GPS, sans Internet ni réseau mobile</p>
+</div>
+    <div class="feature">
+  <div class="icon">🔒</div>
+  <strong>Zéro collecte</strong>
+  <p style="font-size:0.9rem;color:#a0a0b0">Aucune donnée personnelle recueillie, rien n'est envoyé nulle part</p>
+</div>
+    <div class="feature">
+  <div class="icon">🆓</div>
+  <strong>100 % gratuit</strong>
+  <p style="font-size:0.9rem;color:#a0a0b0">Sans publicité ni achat intégré</p>
+</div>
+    </div>
+    <div class="card">
+    <h2>📱 Compatibilité</h2>
+    <div class="compat-grid">
+    <div class="compat-yes">✅ Tablettes et téléphones Android <span style="color:#a0a0b0;font-size:0.85rem">(5.0 ou plus récent)</span></div>
+    <div class="compat-yes">✅ GPS intégré obligatoire</div>
+    <div class="compat-yes">✅ Installation directe en APK <span style="color:#a0a0b0;font-size:0.85rem">(autoriser l'installation depuis votre navigateur)</span></div>
+    <div class="compat-no">❌ iPhone et iPad — non compatible</div>
+    </div>
+    <p class="note" style="margin-top:1rem;font-size:0.9rem;color:#a0a0b0">Le mode d'emploi complet — permissions, réglages et alerte de survitesse — est intégré directement dans l'application.</p>
+    </div>
+    <div class="warning-box">
+    <h2 style="color:#e94560;border-bottom:none;margin-bottom:0.5rem">⚠️ À savoir</h2>
+    <p>Rail PK est une <strong>aide visuelle et sonore</strong>, pas un instrument officiel. Elle ne remplace pas les équipements réglementaires du train ni les indications du tableau de bord.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Rail PK — <a href="https://github.com/Drexalane/rail_pk_public">GitHub</a> — © 2026 Alexandre DIDIER — Tous droits réservés</p>
+  </footer>
+</body>
+</html>
